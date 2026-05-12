@@ -1,0 +1,205 @@
+import React, { useState } from "react";
+
+export default function App() {
+  const [screen, setScreen] = useState("home");
+
+  const styles = {
+    page: {
+      minHeight: "100vh",
+      background: "#e5e7eb",
+      display: "flex",
+      alignItems: "center",
+      justifyContent: "center",
+      padding: 20,
+      fontFamily: "Arial, sans-serif"
+    },
+    phone: {
+      width: 360,
+      minHeight: 640,
+      background: "#f9fafb",
+      borderRadius: 32,
+      padding: 22,
+      boxShadow: "0 15px 40px rgba(0,0,0,0.18)",
+      border: "1px solid #d1d5db"
+    },
+    title: { fontSize: 26, fontWeight: 800, margin: 0, color: "#111827" },
+    subtitle: { fontSize: 14, color: "#6b7280", marginTop: 4, marginBottom: 18 },
+    card: {
+      background: "white",
+      borderRadius: 18,
+      padding: 18,
+      marginBottom: 14,
+      boxShadow: "0 3px 12px rgba(0,0,0,0.08)",
+      border: "1px solid #e5e7eb"
+    },
+    grid: { display: "grid", gridTemplateColumns: "1fr 1fr", gap: 14 },
+    menuButtonDark: {
+      background: "#111827",
+      color: "white",
+      border: 0,
+      borderRadius: 18,
+      padding: 18,
+      minHeight: 110,
+      fontSize: 16,
+      fontWeight: 700,
+      textAlign: "left",
+      cursor: "pointer"
+    },
+    menuButton: {
+      background: "white",
+      color: "#111827",
+      border: "1px solid #e5e7eb",
+      borderRadius: 18,
+      padding: 18,
+      minHeight: 110,
+      fontSize: 16,
+      fontWeight: 700,
+      textAlign: "left",
+      cursor: "pointer",
+      boxShadow: "0 3px 12px rgba(0,0,0,0.06)"
+    },
+    input: {
+      width: "100%",
+      boxSizing: "border-box",
+      padding: 15,
+      borderRadius: 14,
+      border: "1px solid #d1d5db",
+      marginBottom: 12,
+      fontSize: 15,
+      background: "white"
+    },
+    primaryButton: {
+      width: "100%",
+      padding: 16,
+      borderRadius: 14,
+      border: 0,
+      background: "#111827",
+      color: "white",
+      fontSize: 16,
+      fontWeight: 700,
+      cursor: "pointer",
+      marginTop: 4
+    },
+    backButton: {
+      border: 0,
+      background: "#e5e7eb",
+      padding: "9px 13px",
+      borderRadius: 99,
+      cursor: "pointer",
+      marginBottom: 14,
+      fontWeight: 700
+    },
+    small: { fontSize: 13, color: "#6b7280", margin: "4px 0" },
+    itemTitle: { fontWeight: 700, margin: "0 0 6px 0", color: "#111827" },
+    icon: { fontSize: 28, display: "block", marginBottom: 16 }
+  };
+
+  function Header({ title, back }) {
+    return (
+      <>
+        {back && <button style={styles.backButton} onClick={() => setScreen("home")}>← Voltar</button>}
+        <h1 style={styles.title}>{title}</h1>
+        <p style={styles.subtitle}>Salão do Japa</p>
+      </>
+    );
+  }
+
+  function Home() {
+    return (
+      <div>
+        <Header title="Controle do Salão" />
+        <div style={styles.card}>
+          <p style={styles.small}>Bem-vindo</p>
+          <h2 style={{ margin: 0, fontSize: 20 }}>Organize clientes, agenda e atendimentos.</h2>
+        </div>
+        <div style={styles.grid}>
+          <button style={styles.menuButtonDark} onClick={() => setScreen("cadastro")}>
+            <span style={styles.icon}>👤</span>Cadastrar cliente
+          </button>
+          <button style={styles.menuButton} onClick={() => setScreen("clientes")}>
+            <span style={styles.icon}>🔎</span>Ver clientes
+          </button>
+          <button style={styles.menuButton} onClick={() => setScreen("agenda")}>
+            <span style={styles.icon}>📅</span>Agenda
+          </button>
+          <button style={styles.menuButton} onClick={() => setScreen("historico")}>
+            <span style={styles.icon}>✂️</span>Histórico
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  function Cadastro() {
+    return (
+      <div>
+        <Header title="Cadastro de Cliente" back />
+        <input style={styles.input} placeholder="Nome do cliente" />
+        <input style={styles.input} placeholder="Telefone / WhatsApp" />
+        <input style={styles.input} placeholder="Serviço preferido" />
+        <input style={styles.input} placeholder="Observações: corte, produto, preferência" />
+        <button style={styles.primaryButton}>Salvar cliente</button>
+      </div>
+    );
+  }
+
+  function Clientes() {
+    return (
+      <div>
+        <Header title="Clientes Cadastrados" back />
+        {["Carlos Silva", "Maria Oliveira", "João Santos"].map((nome) => (
+          <div style={styles.card} key={nome}>
+            <p style={styles.itemTitle}>{nome}</p>
+            <p style={styles.small}>📱 WhatsApp cadastrado</p>
+            <p style={styles.small}>Status: cliente ativo</p>
+          </div>
+        ))}
+      </div>
+    );
+  }
+
+  function Agenda() {
+    return (
+      <div>
+        <Header title="Agenda do Dia" back />
+        <div style={styles.card}>
+          <p style={styles.small}>🕘 09:00</p>
+          <p style={styles.itemTitle}>Carlos Silva — Corte masculino</p>
+        </div>
+        <div style={styles.card}>
+          <p style={styles.small}>🕝 14:30</p>
+          <p style={styles.itemTitle}>Maria Oliveira — Escova</p>
+        </div>
+        <button style={styles.primaryButton}>Novo agendamento</button>
+      </div>
+    );
+  }
+
+  function Historico() {
+    return (
+      <div>
+        <Header title="Histórico" back />
+        <div style={styles.card}>
+          <p style={styles.itemTitle}>Carlos Silva</p>
+          <p style={styles.small}>Último atendimento: corte masculino em 12/05/2026</p>
+        </div>
+        <div style={styles.card}>
+          <p style={styles.itemTitle}>Maria Oliveira</p>
+          <p style={styles.small}>Último atendimento: escova em 10/05/2026</p>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div style={styles.page}>
+      <div style={styles.phone}>
+        {screen === "home" && <Home />}
+        {screen === "cadastro" && <Cadastro />}
+        {screen === "clientes" && <Clientes />}
+        {screen === "agenda" && <Agenda />}
+        {screen === "historico" && <Historico />}
+      </div>
+    </div>
+  );
+}
